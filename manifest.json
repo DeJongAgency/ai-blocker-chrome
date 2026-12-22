@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "AI Content Blocker",
+  "version": "1.0.0",
+  "description": "Blocks AI content farms, AI boilerplate pages, and AI slop in Google search results. Local only, no telemetry.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Content Blocker"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "patterns.js",
+        "defaults.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
