@@ -33,5 +33,9 @@ Detection is heuristic. It catches slop farms and boilerplate phrasing; it canno
 ## Security
 See [SECURITY.md](SECURITY.md). Short version: no network requests, no telemetry, no remote code, data only in chrome.storage.local, page/storage text inserted via textContent only.
 
+## Support
+
+This is free software, built and given away. If it saved you some sanity and you want to throw something in the hat: [PayPal — paypal.me/johnhenryus](https://paypal.me/johnhenryus)
+
 ## License
 Apache License 2.0 — see [LICENSE](LICENSE). Copyright 2026 John Henry DeJong.
