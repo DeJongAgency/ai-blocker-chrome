@@ -35,7 +35,7 @@ See [SECURITY.md](SECURITY.md). Short version: no network requests, no telemetry
 
 ## Support
 
-This is free software, built and given away. If it saved you some sanity and you want to throw something in the hat: [PayPal — paypal.me/johnhenryus](https://paypal.me/johnhenryus)
+This is free software, built and given away. If it saved you some sanity and you want to throw something in the hat: [PayPal — paypal.me/JohnHenryUS](https://paypal.me/JohnHenryUS)
 
 ## License
 Apache License 2.0 — see [LICENSE](LICENSE). Copyright 2026 John Henry DeJong.
