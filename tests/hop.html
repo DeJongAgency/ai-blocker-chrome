@@ -1,0 +1,10 @@
+<!doctype html><html><head><title>hop</title></head><body>
+<p>hopping…</p>
+<script>
+  // Test helper: load here first (the content script's page report wakes the
+  // extension's service worker and registers its webNavigation listener),
+  // then navigate to the real target in the "to" query parameter.
+  var to = new URLSearchParams(location.search).get("to");
+  setTimeout(function () { if (to) location.replace(to); }, 700);
+</script>
+</body></html>
