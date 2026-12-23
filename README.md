@@ -2,12 +2,13 @@
 
 Some knuckledragger on the internet said I'd be a national hero if I invented this.
 
-Blocks AI-generated / AI-slop content in three independently toggleable layers. Local only: no network calls, no telemetry, no external dependencies.
+Blocks AI-generated / AI-slop content in four independently toggleable layers. Local only: no network calls, no telemetry, no external dependencies.
 
 ## What it does
 1. **Domain blocklist** — a curated starter list of AI content-farm domains (seeded from `defaults.js`, then stored in `chrome.storage`). Visiting one shows an interstitial: "Blocked: AI content farm", with an "Open anyway" one-time bypass.
 2. **Page-content detection** — scans visible page text for high-confidence AI boilerplate markers in `patterns.js` (e.g. "As an AI language model", "As of my last knowledge update", "It's important to note that", "In today's fast-paced world", "delve into", stacked "furthermore"). Over the threshold (default score 3, in `defaults.js`), the article is blurred behind a warning banner with a "Show anyway" button. Matches are counted in the popup.
 3. **Search-result filtering** — on Google Search, results on blocklisted domains are dimmed and tagged "AI slop", with a bar at the top and a Show hidden toggle.
+4. **AI Overview kill (Google/Bing)** — rewrites Google and Bing search URLs before the page loads so the AI Overview never appears: Google searches get `tbs=1` added, Bing searches get `noAI=1` added. This is the approach pioneered by the EFF's [Just the Links](https://www.eff.org/deeplinks/2026/12/just-links-giving-you-control-over-ai-overviews) extension (source: [EFForg/just-the-links](https://github.com/EFForg/just-the-links)) — same parameters, reimplemented here in plain JS. Only fires on searches with a query, never overwrites a `tbs=` value you set yourself, and the allowlist wins here too: allowlist google.com or bing.com and their searches are left untouched. On by default; turn it off in the popup.
 
 Popup: master on/off, per-layer toggles, blocked count for the current page and in total, and buttons to add the current site to the blocklist or allowlist. **Allowlist always wins over blocklist.**
 
@@ -27,7 +28,7 @@ Detection is heuristic. It catches slop farms and boilerplate phrasing; it canno
 ## Permissions
 - `storage` — save your settings, lists, and counts locally.
 - `tabs` — popup shows the current site; background redirects blocklisted tabs to the interstitial.
-- `webNavigation` — catch navigations to blocklisted domains before load.
+- `webNavigation` — catch navigations to blocklisted domains before load, and rewrite Google/Bing search URLs for the AI Overview kill.
 - `<all_urls>` host permission — the content script must run on article pages and Google search to detect/filter; see SECURITY.md for the full reasoning, including why domain blocking uses webNavigation instead of declarativeNetRequest.
 
 ## Security

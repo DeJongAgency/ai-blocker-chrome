@@ -1,5 +1,5 @@
 (async function () {
-  const defaults = (typeof AI_BLOCKER_DEFAULTS !== "undefined") ? AI_BLOCKER_DEFAULTS : { enabled:true, blockDomains:true, detectContent:true, filterSearch:true, threshold:3, blocklist:[], allowlist:[] };
+  const defaults = (typeof AI_BLOCKER_DEFAULTS !== "undefined") ? AI_BLOCKER_DEFAULTS : { enabled:true, blockDomains:true, detectContent:true, filterSearch:true, killOverviews:true, threshold:3, blocklist:[], allowlist:[] };
   const s = await chrome.storage.local.get(defaults);
   const settings = { ...defaults, ...s };
   if (!settings.enabled) return;

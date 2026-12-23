@@ -24,8 +24,42 @@ chrome.runtime.onInstalled.addListener(async () => {
   if (!cur.blocklist) await chrome.storage.local.set(AI_BLOCKER_DEFAULTS);
 });
 
+// Layer 4: AI Overview kill (Google/Bing), the EFF "Just the Links" approach
+// (https://www.eff.org/deeplinks/2026/12/just-links-giving-you-control-over-ai-overviews).
+// Rewrite the search URL before load: Google gets tbs=1 added, Bing gets
+// noAI=1 added — the parameters EFF's extension uses (their DNR rules:
+// src/dnr/google-tbs1.json and src/dnr/bing.json in EFForg/just-the-links).
+// Only fires when a q= query is present and the parameter is not already in
+// the URL (an existing tbs= value is the user's own choice — left alone).
+// Allowlist wins here too: an allowlisted google.com/bing.com is not rewritten.
+// Runs on the webNavigation + tabs permissions the extension already holds.
+function overviewRewrite(url) {
+  let u;
+  try { u = new URL(url); } catch { return null; }
+  if (u.pathname !== "/search") return null;
+  if (!u.searchParams.has("q")) return null;
+  const host = u.hostname.replace(/^www\./, "");
+  if (listed(host, cache.allowlist)) return null;
+  if (host === "google.com" && !u.searchParams.has("tbs")) {
+    u.searchParams.set("tbs", "1");
+    return u.toString();
+  }
+  if (host === "bing.com" && !u.searchParams.has("noAI")) {
+    u.searchParams.set("noAI", "1");
+    return u.toString();
+  }
+  return null;
+}
+
 chrome.webNavigation.onBeforeNavigate.addListener((details) => {
   if (details.frameId !== 0) return;
+  if (cache.enabled && cache.killOverviews) {
+    const rewritten = overviewRewrite(details.url);
+    if (rewritten && rewritten !== details.url) {
+      chrome.tabs.update(details.tabId, { url: rewritten });
+      return;
+    }
+  }
   if (!cache.enabled || !cache.blockDomains) return;
   const host = hostOf(details.url);
   if (!host || listed(host, cache.allowlist) || !listed(host, cache.blocklist)) return;

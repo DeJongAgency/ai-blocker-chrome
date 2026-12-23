@@ -2,7 +2,7 @@
 (async function(){
   const s = await chrome.storage.local.get(AI_BLOCKER_DEFAULTS);
   const settings = {...AI_BLOCKER_DEFAULTS,...s};
-  for (const id of ["enabled","blockDomains","detectContent","filterSearch"]) {
+  for (const id of ["enabled","blockDomains","detectContent","filterSearch","killOverviews"]) {
     const el=document.getElementById(id); el.checked=!!settings[id];
     el.onchange=()=>chrome.storage.local.set({[id]:el.checked});
   }

@@ -12,7 +12,7 @@ Text taken from a page or from storage is inserted only via `textContent` / DOM 
 ## Permissions — why each one exists
 - `storage` — save your settings, lists, and counts locally.
 - `tabs` — the popup asks which site you're on; the background redirects a blocklisted tab to the interstitial.
-- `webNavigation` — catch a navigation to a blocklisted domain before the page loads.
+- `webNavigation` — catch a navigation to a blocklisted domain before the page loads, and catch Google/Bing search navigations so the AI Overview kill can rewrite the URL (add `tbs=1` / `noAI=1`) before load. The rewrite happens locally in the service worker; the search URL is never sent anywhere by this extension.
 - Host permission `<all_urls>` (content script) — content detection and search filtering have to run on the pages where slop appears; there is no narrower host set that covers "any article page". If you only want the domain layer, turn the other two layers off in the popup.
 
 ## Why not declarativeNetRequest for domain blocking?

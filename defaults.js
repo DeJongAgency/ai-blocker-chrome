@@ -17,6 +17,7 @@ const AI_BLOCKER_DEFAULTS = {
   blockDomains: true,
   detectContent: true,
   filterSearch: true,
+  killOverviews: true,
   threshold: 3,
   blocklist: AI_BLOCKER_DEFAULT_BLOCKLIST,
   allowlist: [],
